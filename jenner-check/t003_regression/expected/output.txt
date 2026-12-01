@@ -1,0 +1,32 @@
+                                                   The Jenner System               09:29 Tuesday, December 1, 2026     1
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                              Dependent Variable: coin_avg                                              
+
+                                         Number of Observations Read        30
+                                         Number of Observations Used        30
+
+                                                 Analysis of Variance                        
+
+                                                      Sum of      Mean
+                          Source                 DF   Squares      Square   F Value    Pr > F
+                          ---------------  --------  --------  ----------  --------  --------
+                          Model                   4   3548953      887238    236.96    <.0001
+                          Error                  25     93606  3744.23903                    
+                          Corrected Total        29   3642559                                
+
+                               Root MSE            61.19019    R-Square            0.9743
+                               Dependent Mean    1839.76333    Adj R-Sq            0.9702
+                               Coeff Var            3.32598
+
+                                                  Parameter Estimates                           
+
+                        Variable             DF     Estimate  Standard Error   t Value  Pr > |t|
+                        -------------  --------  -----------  --------------  --------  --------
+                        Intercept             1  -4005.97195       517.72179     -7.74    <.0001
+                        avg_dxy_value         1     -4.95354         5.31223     -0.93    0.3600
+                        Snp_open              1      2.57418         0.09723     26.48    <.0001
+                        wallets_total         1   0.00073546      0.00020417      3.60    0.0014
+                        Buy_Bitcoin           1      5.63045         0.73942      7.61    <.0001
+

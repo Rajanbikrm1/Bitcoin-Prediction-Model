@@ -1,0 +1,107 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Bitcoin_Crypto_Active_wallets.csv (first 30 rows) inline, in place of the PROC IMPORT of the local file */
+5          data bitcoin_crypto_active;
+6          infile datalines dsd truncover;
+7          input Date_orig :$10. n_unique_addresses :$12. Excel_Date;
+8          datalines;
+39         ;
+40         run;
+NOTE: DATA WORK.BITCOIN_CRYPTO_ACTIVE
+
+NOTE: Processing inline DATALINES (30 lines)
+
+NOTE: The data set WORK.BITCOIN_CRYPTO_ACTIVE has 30 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+41         data crypto_wallet;
+42         set bitcoin_crypto_active;
+43         rename n_unique_addresses = wallets_char;
+44         sasdate = round(excel_date)-21916;
+45         if sasdate<20818 then delete;
+46         record+1;
+47         run;
+NOTE: DATA WORK.CRYPTO_WALLET
+
+
+NOTE: There were 30 observations read from the data set WORK.BITCOIN_CRYPTO_ACTIVE.
+NOTE: The data set WORK.CRYPTO_WALLET has 29 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+48
+49
+50         data wallets_compare;
+51         set crypto_wallet;
+52         format wallets 9.;
+53         wallets=input(wallets_char,comma9.);
+54         wallets_next=lag(wallets);
+55         wallets_daydiff=wallets_next-wallets;
+56         run;
+NOTE: DATA WORK.WALLETS_COMPARE
+
+NOTE: Missing values were generated as a result of performing an operation on missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1 at 55:29
+
+NOTE: There were 29 observations read from the data set WORK.CRYPTO_WALLET.
+NOTE: The data set WORK.WALLETS_COMPARE has 29 observations and 8 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+57
+58         proc sort data= wallets_compare; by record; run;
+NOTE: PROC SORT data=WORK.WALLETS_COMPARE
+
+NOTE: There were 29 observations read from the data set WORK.WALLETS_COMPARE.
+NOTE: The data set WORK.WALLETS_COMPARE has 29 observations and 8 variables.
+NOTE: PROC SORT statement used.
+59         data days_wallet;
+60         set wallets_compare;
+61         do i=0 to 2;
+62         	new_date=sasdate+i;
+63         	new_date1=put(new_date,date9.);
+64         	change_val=i*(wallets_daydiff/3);
+65         	new_wallet=sum(wallets,change_val);
+66         	format new_wallet 9.;
+67         output;
+68         end;
+69         keep new_date new_date1 new_wallet;
+70         run;
+NOTE: DATA WORK.DAYS_WALLET
+
+NOTE: Missing values were generated as a result of performing an operation on missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      3 at 64:14   3 at 64:31
+
+NOTE: There were 29 observations read from the data set WORK.WALLETS_COMPARE.
+NOTE: The data set WORK.DAYS_WALLET has 87 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+71
+72         data wallets2;
+73         length year 4 week_str week_str $2 unique_week $6;
+74         set days_wallet;
+75         if new_date<20820 then delete;
+76         year = year(new_date);
+77         new_date = round(new_date);
+78         week = week(new_date,'w');
+79         week_str = week;
+80         if week<10 then week_Str=cat(0,week);
+81         unique_week = cats(year,week_Str);
+82         run;
+NOTE: DATA WORK.WALLETS2
+
+NOTE: Numeric values have been converted to character values at the places given by: (Line):(Column).
+      79:12
+
+NOTE: There were 87 observations read from the data set WORK.DAYS_WALLET.
+NOTE: The data set WORK.WALLETS2 has 87 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+83

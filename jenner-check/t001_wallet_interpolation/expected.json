@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-01T09:29:54.088015Z",
+  "_captured_run_id": "r_24804ac3e22a4cc98b1b40921de2439e",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "The data set WORK.WALLETS2 has 87 observations and 7 variables.",
+    "The data set WORK.DAYS_WALLET has 87 observations and 3 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

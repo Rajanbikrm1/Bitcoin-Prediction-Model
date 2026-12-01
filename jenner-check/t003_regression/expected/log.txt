@@ -1,0 +1,26 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* mock weekly rows with the columns All_bitcoin_wallets_merge carries into the regression */
+5          data All_bitcoin_wallets_merge;
+6          input unique_week :$6. coin_avg avg_dxy_value Snp_open wallets_total Buy_Bitcoin;
+7          datalines;
+38         ;
+39         run;
+NOTE: DATA WORK.ALL_BITCOIN_WALLETS_MERGE
+
+NOTE: Processing inline DATALINES (30 lines)
+
+NOTE: The data set WORK.ALL_BITCOIN_WALLETS_MERGE has 30 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+40         proc reg data = All_bitcoin_wallets_merge;
+41         model coin_avg = avg_dxy_value Snp_open wallets_total Buy_Bitcoin;
+42         run;
+NOTE: PROC REG data=WORK.ALL_BITCOIN_WALLETS_MERGE
+
+NOTE: PROC REG: processed 1 job(s) in batch
+NOTE: ODS plot written: ./ods_output/reg_diagnostics.svg
+NOTE: ODS plot written: ./ods_output/reg_residuals.svg
