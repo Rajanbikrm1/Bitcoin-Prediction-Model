@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-01T09:29:54.088298Z",
+  "_captured_run_id": "r_31f66ecca3884d2b9e5bec5753d50af2",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "The data set WORK.ALL_BITCOIN_WALLETS_MERGE has 30 observations and 6 variables.",
+    "NOTE: PROC REG data=WORK.ALL_BITCOIN_WALLETS_MERGE"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

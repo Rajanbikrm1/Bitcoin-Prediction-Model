@@ -1,0 +1,44 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* mock weekly rows with the columns price_wallet carries (coin_avg, new_wallet, coin_day), several days per week */
+5          data price_wallet;
+6          input unique_week :$6. coin_avg new_wallet coin_day;
+7          datalines;
+32         ;
+33         run;
+NOTE: DATA WORK.PRICE_WALLET
+
+NOTE: Processing inline DATALINES (24 lines)
+
+NOTE: The data set WORK.PRICE_WALLET has 24 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+34         proc means data = price_wallet noprint;
+35         class unique_week; var coin_avg new_wallet coin_day; output out = price_wallet_7days;
+36         run;
+NOTE: PROC MEANS
+NOTE: Output dataset WORK.PRICE_WALLET_7DAYS has 35 observations and 7 variables.
+NOTE: PROC MEANS statement used.
+37
+38         data price_walet_7days_final;
+39         length year 4;
+40         set price_wallet_7days;
+41         where _type_>0 and _stat_ = 'MEAN';
+42         year2 = substr(unique_week,1,4);
+43         year = year2+0;
+44         drop _type_ _stat_ _freq_ year2;
+45         run;
+NOTE: DATA WORK.PRICE_WALET_7DAYS_FINAL
+
+NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+      43:8
+
+NOTE: There were 6 observations read from the data set WORK.PRICE_WALLET_7DAYS.
+      WHERE (_type_>0) and (_stat_='MEAN');
+NOTE: The data set WORK.PRICE_WALET_7DAYS_FINAL has 6 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds

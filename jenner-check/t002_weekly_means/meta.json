@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_weekly_means",
+  "source_file": "Bitcoin_Prediction/Bitcoin1.sas",
+  "source_blob_sha": "ac2c7a2722fe8de9d7dc89671ca3bc10b2028590",
+  "source_commit": "70c83922a68c912f29b3d6d9e1a98a41d90b11bc",
+  "notes": "Weekly means by unique_week (Bitcoin1.sas PROC MEANS and the final data step) on mock weekly rows with the original column names"
+}

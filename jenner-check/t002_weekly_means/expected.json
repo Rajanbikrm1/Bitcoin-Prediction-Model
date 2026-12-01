@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-01T09:29:54.088167Z",
+  "_captured_run_id": "r_bccb40db7bc941858f19166bd0b2c4c9",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: Output dataset WORK.PRICE_WALLET_7DAYS has 35 observations and 7 variables.",
+    "The data set WORK.PRICE_WALET_7DAYS_FINAL has 6 observations and 5 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
